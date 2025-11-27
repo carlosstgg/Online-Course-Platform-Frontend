@@ -1,0 +1,48 @@
+<div class="container">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-center mb-0">Directorio de Profesores</h2>
+    <button class="btn btn-success" routerLink="/nuevo-profesor">
+      <i class="bi bi-plus-lg"></i> Nuevo Profesor
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="text-center text-white mt-5">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+    <p class="mt-2">Cargando profesores...</p>
+  </div>
+
+  <ng-container *ngIf="!loading">
+    <div class="row" *ngIf="profesores.length > 0; else noProfesores">
+      <div class="col-md-4 mb-4" *ngFor="let prof of profesores">
+        <div class="card glass-card h-100">
+          <div class="card-body text-center">
+            <img [src]="'assets/img/profesor_' + prof.id_profesor + '.png'" 
+                 class="rounded-circle mb-3 object-fit-cover" 
+                 style="width: 80px; height: 80px;" 
+                 alt="{{ prof.nombre }}"
+                 onerror="this.onerror=null; this.src='assets/img/default-user.png';">
+            <h5 class="card-title">{{ prof.nombre }}</h5>
+            <p class="card-text text-muted">{{ prof.email }}</p>
+            <p class="card-text small" *ngIf="prof.biografia">{{ prof.biografia }}</p>
+          </div>
+          <div class="card-footer bg-transparent border-top-0 d-flex justify-content-between">
+            <button class="btn btn-outline-warning btn-sm" (click)="editarProfesor(prof.id_profesor)">
+              <i class="bi bi-pencil"></i> Editar
+            </button>
+            <button class="btn btn-outline-danger btn-sm" (click)="eliminarProfesor(prof.id_profesor)">
+              <i class="bi bi-trash"></i> Eliminar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ng-template #noProfesores>
+      <div class="text-center text-white mt-5">
+        <h3>No hay profesores registrados.</h3>
+        <p>Comienza agregando uno nuevo.</p>
+      </div>
+    </ng-template>
+  </ng-container>
+</div>

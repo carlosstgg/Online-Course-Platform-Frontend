@@ -1,0 +1,47 @@
+@import '../../../../variables';
+
+.glass-footer {
+    @include glassmorphism($opacity: 0.05, $blur: 10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba($color-texto-principal, 0.8);
+    margin-top: auto;
+    
+    .social-icon {
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-color: rgba($color-acento-claro, 0.5);
+        color: $color-acento-claro;
+        transition: all 0.3s ease;
+        background: rgba(255, 255, 255, 0.05);
+
+        &:hover {
+            background-color: $color-acento-claro;
+            color: $color-primario-oscuro;
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px rgba($color-acento-claro, 0.6);
+            border-color: $color-acento-claro;
+        }
+
+        i {
+            font-size: 1.2rem;
+        }
+    }
+
+    .copyright-section {
+        background-color: rgba(0, 0, 0, 0.2);
+        
+        a {
+            color: $color-acento-claro !important;
+            transition: color 0.3s ease;
+            
+            &:hover {
+                color: lighten($color-acento-claro, 10%) !important;
+                text-shadow: 0 0 10px rgba($color-acento-claro, 0.5);
+            }
+        }
+    }
+}

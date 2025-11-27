@@ -1,0 +1,38 @@
+<div class="fixed-background">
+  <div class="shape shape-1"></div>
+  <div class="shape shape-2"></div>
+  <div class="shape shape-3"></div>
+</div>
+
+<div class="container position-relative">
+  <h2 class="mb-4 text-center">Catálogo de Cursos</h2>
+  <div *ngIf="loading" class="text-center text-white mt-5">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+    <p class="mt-2">Cargando cursos...</p>
+  </div>
+
+  <ng-container *ngIf="!loading">
+    <div class="row" *ngIf="cursos.length > 0; else noCursos">
+      <div class="col-md-4 mb-4" *ngFor="let curso of cursos">
+        <div class="card glass-card h-100">
+          <div class="card-body">
+            <h5 class="card-title">{{ curso.titulo }}</h5>
+            <h6 class="card-subtitle mb-2 text-muted">{{ curso.nombre_profesor }}</h6>
+            <p class="card-text text-end fw-bold text-white">${{ curso.precio }}</p>
+          </div>
+          <div class="card-footer bg-transparent border-top-0">
+            <button class="btn btn-primary w-100" [routerLink]="['/cursos', curso.id_curso]">Ver Detalles</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ng-template #noCursos>
+      <div class="text-center text-white mt-5">
+        <h3>No se encontraron cursos disponibles.</h3>
+        <p>Vuelve más tarde o crea uno nuevo.</p>
+      </div>
+    </ng-template>
+  </ng-container>
+</div>

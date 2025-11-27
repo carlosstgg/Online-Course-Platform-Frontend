@@ -1,0 +1,15 @@
+// Paleta de Colores
+$color-primario-oscuro: #1E1F4B;
+$color-primario-claro: #4B7BEC;
+$color-acento-claro: #a14bec;
+$color-texto-principal: #E0E0E0;
+$color-glass-base: #FFFFFF;
+
+// Mixins para Glassmorphism
+@mixin glassmorphism($opacity: 0.1, $blur: 10px) {
+  background: rgba($color-glass-base, $opacity);
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  border: 1px solid rgba($color-glass-base, 0.2);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}

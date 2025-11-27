@@ -1,0 +1,119 @@
+<div class="container" *ngIf="!loading && !error && curso">
+  <div class="glass-card p-5 rounded-3" *ngIf="!editMode">
+    <div class="d-flex justify-content-between align-items-start mb-4">
+      <h2 class="mb-0">{{ curso.titulo }}</h2>
+      <div>
+        <button class="btn btn-outline-warning me-2" (click)="activarEdicion()">
+          <i class="bi bi-pencil"></i> Editar
+        </button>
+        <button class="btn btn-outline-danger" (click)="eliminarCurso()">
+          <i class="bi bi-trash"></i> Eliminar
+        </button>
+      </div>
+    </div>
+    <h4 class="text-muted mb-4">Instructor: {{ curso.nombre_profesor }}</h4>
+    <p class="lead">{{ curso.descripcion }}</p>
+    <hr class="my-4 border-light">
+    <h3 class="text-white mb-4">Precio: ${{ curso.precio }}</h3>
+    <button class="btn btn-primary btn-lg" routerLink="/cursos">Volver al Catálogo</button>
+  </div>
+
+  <!-- Edit Form -->
+  <div class="glass-card p-5 rounded-3" *ngIf="editMode">
+    <h2 class="mb-4">Editar Curso</h2>
+    <form (ngSubmit)="guardarCambios()">
+      <div class="mb-3">
+        <label for="titulo" class="form-label">Título</label>
+        <input type="text" class="form-control bg-transparent text-light" id="titulo" [(ngModel)]="curso.titulo" name="titulo" required>
+      </div>
+      <div class="mb-3">
+        <label for="id_profesor" class="form-label">Instructor</label>
+        <select class="form-control bg-transparent text-light" id="id_profesor" [(ngModel)]="curso.id_profesor" name="id_profesor" required>
+          <option *ngFor="let prof of profesores" [value]="prof.id_profesor" class="text-dark">
+            {{ prof.nombre }}
+          </option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label for="descripcion" class="form-label">Descripción</label>
+        <textarea class="form-control bg-transparent text-light" id="descripcion" [(ngModel)]="curso.descripcion" name="descripcion" rows="3" required></textarea>
+      </div>
+      <div class="mb-3">
+        <label for="precio" class="form-label">Precio</label>
+        <input type="number" class="form-control bg-transparent text-light" id="precio" [(ngModel)]="curso.precio" name="precio" required>
+      </div>
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-success">Guardar Cambios</button>
+        <button type="button" class="btn btn-secondary" (click)="cancelarEdicion()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Temario Section -->
+  <div class="glass-card p-5 rounded-3 mt-4" *ngIf="!editMode">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3 class="mb-0">Temario del Curso</h3>
+      <button class="btn btn-outline-light btn-sm" (click)="toggleTemaForm()">
+        <i class="bi" [class.bi-plus-lg]="!showTemaForm" [class.bi-x-lg]="showTemaForm"></i>
+        {{ showTemaForm ? 'Cancelar' : 'Agregar Tema' }}
+      </button>
+    </div>
+
+    <!-- Formulario de Tema -->
+    <div *ngIf="showTemaForm" class="mb-4 p-4 border border-light rounded-3 bg-dark bg-opacity-25">
+      <h5 class="mb-3">{{ isEditingTema ? 'Editar Tema' : 'Nuevo Tema' }}</h5>
+      <form (ngSubmit)="guardarTema()">
+        <div class="row">
+          <div class="col-md-8 mb-3">
+            <input type="text" class="form-control bg-transparent text-light" placeholder="Título del tema" [(ngModel)]="temaForm.titulo" name="temaTitulo" required>
+          </div>
+          <div class="col-md-4 mb-3">
+            <input type="number" class="form-control bg-transparent text-light" placeholder="Orden" [(ngModel)]="temaForm.orden" name="temaOrden" required>
+          </div>
+          <div class="col-12 mb-3">
+            <textarea class="form-control bg-transparent text-light" placeholder="Contenido del tema" [(ngModel)]="temaForm.contenido" name="temaContenido" rows="2"></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-success btn-sm">Guardar Tema</button>
+      </form>
+    </div>
+
+    <!-- Lista de Temas -->
+    <div *ngIf="temas.length > 0; else noTemas">
+      <div class="list-group">
+        <div *ngFor="let tema of temas" class="list-group-item bg-transparent text-light border-light d-flex justify-content-between align-items-center">
+          <div>
+            <h5 class="mb-1">{{ tema.orden }}. {{ tema.titulo }}</h5>
+            <p class="mb-1 small opacity-75">{{ tema.contenido }}</p>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-outline-warning btn-sm" (click)="prepararEdicionTema(tema)">
+              <i class="bi bi-pencil"></i>
+            </button>
+            <button class="btn btn-outline-danger btn-sm" (click)="eliminarTema(tema.id_tema)">
+              <i class="bi bi-trash"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ng-template #noTemas>
+      <p class="text-muted">No hay temas registrados para este curso.</p>
+    </ng-template>
+  </div>
+</div>
+
+<div class="container text-center mt-5" *ngIf="loading">
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Cargando...</span>
+  </div>
+  <p class="mt-3 text-light">Cargando información del curso...</p>
+</div>
+
+<div class="container text-center mt-5" *ngIf="error">
+  <div class="alert alert-danger glass-card border-0 text-white">
+    <h3>Error</h3>
+    <p>{{ error }}</p>
+    <button class="btn btn-outline-light mt-3" routerLink="/cursos">Volver al Catálogo</button>
+  </div>
+</div>

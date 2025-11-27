@@ -1,0 +1,81 @@
+<div class="fixed-background">
+  <div class="shape shape-1"></div>
+  <div class="shape shape-2"></div>
+  <div class="shape shape-3"></div>
+</div>
+
+<div class="container py-5 position-relative">
+  <div class="p-5 mb-4 rounded-3 glass-hero text-center">
+    <div class="container-fluid py-5">
+      <h1 class="display-4 fw-bold mb-3">Bienvenido a Galax Cursos</h1>
+      <p class="col-md-8 fs-4 mx-auto mb-4">La plataforma líder para aprender las últimas tecnologías de software y certificarte como programador</p>
+      <button class="btn btn-primary btn-lg px-5" type="button" routerLink="/cursos">Explorar Catálogo</button>
+    </div>
+  </div>
+
+  <div class="row align-items-md-stretch">
+    <div class="col-md-6 mb-4">
+      <div class="h-100 p-5 rounded-3 glass-card">
+        <h2>Para Estudiantes</h2>
+        <p>Accede a una amplia variedad de cursos y mejora tus habilidades con los mejores instructores.</p>
+        <button class="btn btn-outline-light" type="button" routerLink="/cursos">Ver Cursos</button>
+      </div>
+    </div>
+    <div class="col-md-6 mb-4">
+      <div class="h-100 p-5 rounded-3 glass-card">
+        <h2>Para Profesores</h2>
+        <p>Únete a nuestra comunidad de enseñanza y comparte tu conocimiento con el mundo.</p>
+        <button class="btn btn-outline-light" type="button" routerLink="/nuevo-curso">Crear Curso</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-5 mb-5">
+    <div class="col-12">
+      <h2 class="text-center mb-4 text-white">Conoce a los profesores de Galax</h2>
+      
+      <div *ngIf="loading" class="text-center text-white opacity-75">
+        <div class="spinner-border" role="status">
+          <span class="visually-hidden">Cargando...</span>
+        </div>
+        <p class="mt-2">Cargando profesores...</p>
+      </div>
+
+      <ng-container *ngIf="!loading">
+        <div *ngIf="profesores.length > 0; else noProfesores" id="carouselProfesores" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item" *ngFor="let profe of profesores; let i = index" [class.active]="i === 0">
+              <div class="d-flex justify-content-center">
+                <div class="card glass-card text-white" style="width: 24rem; background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); margin: 2rem;">
+                  <div class="card-body text-center">
+                    <img [src]="'assets/img/profesor_' + profe.id_profesor + '.png'" 
+                         class="rounded-circle mb-3 object-fit-cover" 
+                         style="width: 80px; height: 80px;" 
+                         alt="{{ profe.nombre }}"
+                         onerror="this.onerror=null; this.src='assets/img/default-user.png';">
+                    <h5 class="card-title">{{ profe.nombre }}</h5>
+                    <p class="card-text text-light opacity-75">{{ profe.email }}</p>
+                    <p class="card-text mt-3" *ngIf="profe.biografia">{{ profe.biografia }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#carouselProfesores" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carouselProfesores" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+        <ng-template #noProfesores>
+          <div class="text-center text-white opacity-75">
+            <p>No hay profesores registrados aún.</p>
+          </div>
+        </ng-template>
+      </ng-container>
+    </div>
+  </div>
+</div>

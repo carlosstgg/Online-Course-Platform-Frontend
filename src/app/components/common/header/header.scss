@@ -1,0 +1,22 @@
+@import '../../../../variables';
+
+.glass-nav {
+    @include glassmorphism($opacity: 0.1, $blur: 15px);
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    
+    .navbar-brand {
+        font-weight: bold;
+        color: $color-acento-claro;
+        font-size: 1.5rem;
+    }
+
+    .nav-link {
+        color: rgba($color-texto-principal, 0.8) !important;
+        transition: color 0.3s ease;
+
+        &:hover, &.active {
+            color: $color-acento-claro !important;
+        }
+    }
+}

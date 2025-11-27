@@ -1,0 +1,40 @@
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="glass-card p-4 rounded-3">
+        <h2 class="text-center mb-4">Registrar Nuevo Curso</h2>
+        <form [formGroup]="cursoForm" (ngSubmit)="onSubmit()">
+          <div class="mb-3">
+            <label for="titulo" class="form-label">Nombre del Curso</label>
+            <input type="text" class="form-control bg-transparent text-light" id="titulo" formControlName="titulo" placeholder="Ej. Angular Avanzado">
+          </div>
+          <div class="mb-3">
+            <label for="id_profesor" class="form-label">Instructor</label>
+            <div class="input-group">
+              <select class="form-control bg-transparent text-light" id="id_profesor" formControlName="id_profesor">
+                <option value="" disabled selected>Seleccione un profesor</option>
+                <option *ngFor="let prof of profesores" [value]="prof.id_profesor" class="text-dark">
+                  {{ prof.nombre }}
+                </option>
+              </select>
+              <button class="btn btn-outline-light" type="button" routerLink="/nuevo-profesor">
+                <i class="bi bi-plus-lg"></i> Nuevo
+              </button>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="descripcion" class="form-label">Descripción</label>
+            <textarea class="form-control bg-transparent text-light" id="descripcion" formControlName="descripcion" rows="3"></textarea>
+          </div>
+          <div class="mb-3">
+            <label for="precio" class="form-label">Precio</label>
+            <input type="number" class="form-control bg-transparent text-light" id="precio" formControlName="precio" placeholder="0.00">
+          </div>
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary" [disabled]="cursoForm.invalid">Guardar Curso</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

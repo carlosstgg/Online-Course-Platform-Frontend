@@ -1,0 +1,79 @@
+@import './variables';
+
+body {
+    background-color: $color-primario-oscuro !important;
+    color: $color-texto-principal;
+    font-family: 'Segoe UI', Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    background-image: radial-gradient(circle at 10% 20%, rgba(75, 123, 236, 0.1) 0%, transparent 20%),
+                      radial-gradient(circle at 90% 80%, rgba(75, 123, 236, 0.1) 0%, transparent 20%);
+}
+
+// Bootstrap Overrides for Dark Theme
+h1, h2, h3, h4, h5, h6 {
+    color: $color-glass-base !important;
+}
+
+.text-muted {
+    color: rgba($color-texto-principal, 0.6) !important;
+}
+
+.btn-primary {
+    background-color: $color-acento-claro;
+    border-color: $color-acento-claro;
+    
+    &:hover {
+        background-color: lighten($color-acento-claro, 5%);
+        border-color: lighten($color-acento-claro, 5%);
+    }
+}
+
+// Scrollbar styling
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: $color-primario-oscuro;
+}
+
+::-webkit-scrollbar-thumb {
+    background: lighten($color-primario-oscuro, 10%);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: $color-acento-claro;
+}
+
+.glass-card {
+    @include glassmorphism($opacity: 0.05, $blur: 10px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: $color-texto-principal !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        background: rgba($color-glass-base, 0.1);
+    }
+}
+
+.form-control {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: $color-texto-principal;
+
+    &:focus {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-color: $color-acento-claro;
+        color: $color-texto-principal;
+        box-shadow: 0 0 0 0.25rem rgba($color-acento-claro, 0.25);
+    }
+
+    &::placeholder {
+        color: rgba($color-texto-principal, 0.5);
+    }
+}
+
+
